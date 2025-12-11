@@ -126,6 +126,8 @@ async def register(user: UserCreate):
         raise
     except Exception as exc:
         import traceback, sys
+import utils.transport
+import utils.session
         print("Register failed:", exc, file=sys.stderr)
         traceback.print_exc()
         raise HTTPException(status_code=500, detail="Internal server error during registration")
